@@ -1,0 +1,25 @@
+# Local credentials and keys
+secrets.h
+secrets.local.h
+.env
+.env.*
+*.key
+*.pem
+
+# Arduino build output and firmware images
+/build/
+/out/
+*.bin
+*.elf
+*.hex
+*.map
+*.uf2
+
+# Editor and operating system files
+.vscode/
+.idea/
+*.swp
+*.tmp
+*~
+.DS_Store
+Thumbs.db
