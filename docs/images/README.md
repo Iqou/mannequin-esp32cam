@@ -1,12 +1,13 @@
-# Camera interface screenshot
+# Camera screenshots
 
-**Screenshot placeholder.** Add a screenshot from the physical ESP32-CAM with the live stream running.
+- [Camera output](camera-output.png) is a frame the ESP32-CAM captured during the mannequin trial.
+- [Website example](tailscale-website-example.png) shows the mannequin research dashboard with the camera feed embedded. It illustrates the browser view for a setup that reaches the stream over Tailscale.
+
+The public copies mask faces while retaining the rest of each original image.
+
+## Capture an updated screenshot
 
 1. Connect the camera and browser to the research network. Open the device's web interface and click **Start Stream**.
 2. Aim the camera at a non-identifying test scene. Capture the controls and the live frame together, cropping out the address bar, bookmarks, and other desktop content.
-3. Redact any identifying details or network information that remain. Save the result as `docs/images/camera-web-interface.png`.
-4. Replace the placeholder in the [project README](../../README.md#demonstration) with the image. Use alt text that describes the controls and what is visible in the live frame.
-
-```markdown
-![ESP32-CAM web interface with camera controls and a live frame from the research setup](docs/images/camera-web-interface.png)
-```
+3. Redact faces and any identifying details or network information that remain.
+4. Replace the corresponding PNG and update the caption or alt text in the [project README](../../README.md#demonstration) if the view changes.

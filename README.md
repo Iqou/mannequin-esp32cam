@@ -4,7 +4,17 @@ An AI-Thinker ESP32-CAM provides live video from a mannequin research setup to a
 
 ## Demonstration
 
-> **Screenshot placeholder.** A screenshot from the physical ESP32-CAM is pending. See the [capture and redaction steps](docs/images/README.md) for adding a frame from a real session.
+### ESP32-CAM output
+
+![Still from the ESP32-CAM in the mannequin research setup, with faces masked](docs/images/camera-output.png)
+
+The ESP32-CAM captured this frame during the mannequin trial. Faces are masked in both screenshots.
+
+### Website example over Tailscale
+
+![Research website with an embedded camera feed and controls to open the stream, go full screen, and adjust camera settings](docs/images/tailscale-website-example.png)
+
+The research dashboard illustrates how the camera feed can appear in a separate website when the browser can reach the stream over Tailscale. A subnet router on the camera's local network can give authorized devices on the tailnet access to the ESP32-CAM. If the dashboard uses HTTPS, serve the MJPEG feed over HTTPS through a private relay to avoid mixed-content blocking. [Tailscale subnet routers](https://tailscale.com/docs/features/subnet-routers) · [Browser mixed-content rules](https://developer.mozilla.org/en-US/docs/Web/Security/Mixed_content)
 
 ## Features
 
@@ -106,7 +116,7 @@ GPIO0 doubles as the boot mode strap. Release it from GND before resetting into 
 | [`CameraWebServer/partitions.csv`](CameraWebServer/partitions.csv) | Sketch-specific 4 MB flash partition table |
 | [`CameraWebServer/ci.yml`](CameraWebServer/ci.yml) | Upstream example build matrix, preserved for reference |
 | [`CameraWebServer/secrets.example.h`](CameraWebServer/secrets.example.h) | Template for the ignored `secrets.h` file |
-| [`docs/images/`](docs/images/README.md) | Screenshot placeholder and capture guide |
+| [`docs/images/`](docs/images/README.md) | Camera output, website example, and capture guide |
 | [`LICENSE`](LICENSE) and [`docs/licenses/`](docs/licenses/arduino-esp32-LICENSE.md) | ESP32 example and upstream licensing texts |
 
 ## Troubleshooting
@@ -135,7 +145,7 @@ The sketch compiled with Arduino CLI 1.5.1, Espressif's `esp32` core 3.3.8, and 
 arduino-cli compile --fqbn esp32:esp32:esp32cam CameraWebServer
 ```
 
-Hardware verification is pending. To test on the board, check that it obtains an address in Serial Monitor, start and stop the stream, retrieve a still, and change one control such as brightness. Confirm that the page is reachable again after a brief Wi-Fi interruption.
+The screenshots show output from the existing research setup. A fresh upload and live test of the repository build are pending. To test on the board, confirm the address in Serial Monitor, start and stop the stream, retrieve a still, and change a control such as brightness. Check that the page is reachable again after a brief Wi-Fi interruption.
 
 ## References and acknowledgments
 
